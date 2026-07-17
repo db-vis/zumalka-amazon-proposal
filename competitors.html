@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zumalka Competitors — Amazon Listing & A+ Tear-down</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #14201a;
+      --ink-soft: #2a3b32;
+      --moss: #1f5c45;
+      --moss-deep: #0f3d2d;
+      --leaf: #3d8f6a;
+      --mist: #e8f0eb;
+      --fog: #f4f7f5;
+      --sand: #d9cfc0;
+      --amber: #c47a2c;
+      --line: rgba(20, 32, 26, 0.12);
+      --white: #fff;
+      --radius: 4px;
+      --max: 1120px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Figtree", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--fog);
+      line-height: 1.55;
+      font-size: 16.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--moss); text-underline-offset: 3px; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(244,247,245,0.9);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; padding: 0.85rem 0;
+    }
+    .nav-brand {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 700; color: var(--ink); text-decoration: none;
+    }
+    .nav-brand span { color: var(--moss); font-weight: 500; }
+    .nav-links { display: flex; gap: 1rem; list-style: none; font-size: 0.85rem; font-weight: 500; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-soft); text-decoration: none; }
+    .nav-links a:hover { color: var(--moss); }
+
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+      background:
+        linear-gradient(135deg, var(--moss-deep) 0%, #1a4a38 55%, #2a5c45 100%);
+      color: var(--white);
+    }
+    .hero-kicker {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--sand); margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.85rem;
+    }
+    .hero p { max-width: 40rem; color: rgba(255,255,255,0.85); font-size: 1.05rem; }
+    .note {
+      margin-top: 1.25rem; padding: 0.9rem 1.1rem;
+      background: rgba(255,255,255,0.08); border-left: 3px solid var(--sand);
+      font-size: 0.9rem; color: rgba(255,255,255,0.8);
+    }
+
+    .toc {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;
+      margin: -1.5rem auto 0; position: relative; z-index: 2;
+    }
+    @media (max-width: 800px) { .toc { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .toc { grid-template-columns: 1fr; } }
+    .toc a {
+      display: block; padding: 1rem 1.1rem;
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius); text-decoration: none; color: var(--ink);
+      transition: border-color 0.2s, transform 0.2s var(--ease);
+    }
+    .toc a:hover { border-color: var(--leaf); transform: translateY(-2px); }
+    .toc strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.05rem; }
+    .toc span { font-size: 0.82rem; color: var(--ink-soft); }
+
+    section.comp { padding: 3.5rem 0; border-bottom: 1px solid var(--line); }
+    section.comp:nth-child(even) { background: var(--white); }
+    .comp-head {
+      display: grid; grid-template-columns: 200px 1fr; gap: 1.75rem;
+      align-items: start; margin-bottom: 1.75rem;
+    }
+    @media (max-width: 700px) {
+      .comp-head { grid-template-columns: 1fr; }
+    }
+    .main-shot {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 0.75rem;
+    }
+    .main-shot img { width: 100%; height: auto; object-fit: contain; }
+    .comp-meta h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -0.02em; margin-bottom: 0.35rem;
+    }
+    .asin {
+      font-size: 0.8rem; color: var(--ink-soft); margin-bottom: 0.85rem;
+    }
+    .asin a { color: var(--moss); }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .pill {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 0.3rem 0.55rem;
+      border-radius: var(--radius); background: var(--mist); color: var(--moss);
+    }
+    .pill.warn { background: #f5ebe0; color: var(--amber); }
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 700px) { .stats { grid-template-columns: 1fr 1fr; } }
+    .stat {
+      padding: 0.75rem; background: var(--fog); border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .stat b {
+      display: block; font-family: "Fraunces", Georgia, serif;
+      font-size: 1.2rem; color: var(--moss-deep); line-height: 1.15;
+    }
+    .stat span { font-size: 0.78rem; color: var(--ink-soft); }
+
+    .grid-2 {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+    @media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } }
+    .panel {
+      padding: 1.15rem 1.25rem; background: var(--fog);
+      border: 1px solid var(--line); border-radius: var(--radius);
+    }
+    section.comp:nth-child(even) .panel { background: var(--mist); }
+    .panel h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.1rem; margin-bottom: 0.65rem;
+    }
+    .panel ul { margin-left: 1.1rem; color: var(--ink-soft); font-size: 0.92rem; }
+    .panel li { margin-bottom: 0.35rem; }
+    .panel li strong { color: var(--ink); }
+
+    .aplus {
+      margin-top: 1.75rem;
+    }
+    .aplus h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.25rem; margin-bottom: 0.5rem;
+    }
+    .aplus-lead { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 1rem; max-width: 42rem; }
+    .aplus-grid {
+      display: grid; grid-template-columns: 1fr; gap: 0.85rem;
+    }
+    .aplus-grid img {
+      width: 100%; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--white);
+    }
+    .aplus-caption {
+      font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.35rem;
+    }
+    .missing {
+      padding: 1rem 1.15rem; border: 1px dashed var(--line);
+      border-radius: var(--radius); color: var(--ink-soft); font-size: 0.92rem;
+      background: rgba(20,32,26,0.02);
+    }
+
+    .takeaways {
+      padding: 3.5rem 0 4rem; background: var(--moss-deep); color: var(--white);
+    }
+    .takeaways h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 0.75rem;
+    }
+    .takeaways > .wrap > p { color: rgba(255,255,255,0.78); max-width: 40rem; margin-bottom: 1.5rem; }
+    .takeaways ol { margin-left: 1.25rem; display: grid; gap: 0.65rem; color: rgba(255,255,255,0.88); }
+    .takeaways li strong { color: var(--sand); }
+
+    footer {
+      padding: 1.75rem 0; font-size: 0.88rem; color: var(--ink-soft);
+      border-top: 1px solid var(--line);
+    }
+    .footer-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="nav-brand" href="index.html">Zumalka <span>× Competitors</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Proposal</a></li>
+        <li><a href="#homeopet">HomeoPet</a></li>
+        <li><a href="#critical">Critical Immune</a></li>
+        <li><a href="#rescue">Rescue</a></li>
+        <li><a href="#sovereign">Sovereign Silver</a></li>
+        <li><a href="#petwellbeing">Pet Wellbeing</a></li>
+        <li><a href="#yumas">Yuma's</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="hero-kicker">Amazon competitive tear-down · July 2026</p>
+      <h1>Competitor listings, images &amp; A+</h1>
+      <p>Six Amazon comps mapped to Zumalka’s niches (liquid homeopathic, mushroom immune, silver, detox). Pricing, reviews, and velocity from Amazon; keyword context from Helium 10; listing creative reviewed from live product pages.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="toc" aria-label="Competitors">
+      <a href="#homeopet"><strong>HomeoPet</strong><span>Closest liquid homeopathic · ~$19</span></a>
+      <a href="#critical"><strong>Critical Immune</strong><span>Premium mushroom · ~$65</span></a>
+      <a href="#rescue"><strong>Rescue Remedy Pet</strong><span>Mass homeopathic · ~$15</span></a>
+      <a href="#sovereign"><strong>Sovereign Silver</strong><span>Silver immune + full A+</span></a>
+      <a href="#petwellbeing"><strong>Pet Wellbeing</strong><span>Herbal detox liquid · ~$41</span></a>
+      <a href="#yumas"><strong>Yuma's Turkey Tail</strong><span>Volume mushroom chews · ~$22</span></a>
+    </nav>
+  </div>
+
+  <!-- HOMEO PET -->
+  <section class="comp" id="homeopet">
+    <div class="wrap">
+      <div class="comp-head">
+        <div class="main-shot">
+          <img src="competitors/images/homeopet/main.jpg" alt="HomeoPet Digestive Upsets main listing image" />
+        </div>
+        <div class="comp-meta">
+          <h2>HomeoPet — Digestive Upsets</h2>
+          <p class="asin">ASIN <a href="https://www.amazon.com/dp/B001EO6GTA" target="_blank" rel="noopener">B001EO6GTA</a> · Also UTI+ <a href="https://www.amazon.com/dp/B00EOOQCJG" target="_blank" rel="noopener">B00EOOQCJG</a></p>
+          <div class="pills">
+            <span class="pill">Closest format match</span>
+            <span class="pill">Liquid dropper</span>
+            <span class="pill">Multi-species</span>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>$19.49</b><span>Price</span></div>
+            <div class="stat"><b>4.4</b><span>Rating</span></div>
+            <div class="stat"><b>5.2K</b><span>Reviews</span></div>
+            <div class="stat"><b>2K+/mo</b><span>Bought</span></div>
+          </div>
+          <p style="color:var(--ink-soft);font-size:0.95rem;">Category king for liquid homeopathics. White-box pack shot, symptom list on-pack, “easy liquid dosing” callout. Price undercuts Zumalka singles by ~2×.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Main-image pattern</h3>
+          <ul>
+            <li><strong>White background</strong> pack + bottle (Amazon-compliant)</li>
+            <li><strong>On-pack claims:</strong> vomiting, appetite, gas, diarrhea, constipation</li>
+            <li><strong>Multi-pet lineup</strong> (dog, cat, rabbit, guinea pig, bird)</li>
+            <li><strong>Purple “Easy liquid dosing”</strong> badge for thumbnail readability</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Zumalka implication</h3>
+          <ul>
+            <li>Must win on <strong>premium + consult story</strong>, not price parity alone</li>
+            <li>Consider a <strong>trial size ~$25–$35</strong> to enter consideration set</li>
+            <li>Main image: pack clarity + spray/water-bowl benefit (their differentiator)</li>
+            <li>UTI+ SKU shows HomeoPet also owns condition-specific depth (15K reviews)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="aplus">
+        <h3>A+ content</h3>
+        <div class="missing">HomeoPet runs an Amazon Brand Store with mature brand-education modules (“From the brand” + condition guidance). Main listing creative emphasizes pack clarity, multi-pet use, and easy liquid dosing — the pattern Zumalka should match or beat on premium cues.</div>
+        <p style="margin-top:1rem;font-size:0.9rem;color:var(--ink-soft);">Secondary main image (UTI+):</p>
+        <div class="main-shot" style="max-width:220px;margin-top:0.5rem;">
+          <img src="competitors/images/homeopet-uti/main.jpg" alt="HomeoPet Feline UTI+ main image" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRITICAL IMMUNE -->
+  <section class="comp" id="critical">
+    <div class="wrap">
+      <div class="comp-head">
+        <div class="main-shot">
+          <img src="competitors/images/critical-immune/main.jpg" alt="Critical Immune Defense main listing image" />
+        </div>
+        <div class="comp-meta">
+          <h2>VetSmart — Critical Immune Defense</h2>
+          <p class="asin">ASIN <a href="https://www.amazon.com/dp/B07FWPPGWT" target="_blank" rel="noopener">B07FWPPGWT</a></p>
+          <div class="pills">
+            <span class="pill">Piptopet analog</span>
+            <span class="pill">Mushroom + turmeric</span>
+            <span class="pill warn">Aggressive claim language</span>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>$65</b><span>List / ~$55 deal</span></div>
+            <div class="stat"><b>4.3</b><span>Rating</span></div>
+            <div class="stat"><b>1.8K</b><span>Reviews</span></div>
+            <div class="stat"><b>2K+/mo</b><span>Bought</span></div>
+          </div>
+          <p style="color:var(--ink-soft);font-size:0.95rem;">Closest premium mushroom immune competitor to Piptopet. Powder form, vet-strength positioning, ASP near Zumalka’s $85 — proves premium can sell if reviews + ads support it.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Listing bullets</h3>
+          <ul>
+            <li>Opens with <strong>AVCS cancer statistic</strong> (high compliance risk pattern)</li>
+            <li>“Powerful immune system support” for all ages/breeds</li>
+            <li>“Promotes normal cell growth” via 4 mushrooms + white turmeric</li>
+            <li>NK / T-helper cell language; USA-made, no artificial fillers</li>
+            <li>10 videos on listing; Brand Store: VetSmart Formulas</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Main-image pattern</h3>
+          <ul>
+            <li>Jar + scoop + powder texture (form clarity)</li>
+            <li>Dog + cat on label; “Veterinarian Strength” badge</li>
+            <li>Benefit stack: immune / cell development / guards against illness</li>
+            <li>Supplement Facts peek builds clinical trust</li>
+          </ul>
+        </div>
+      </div>
+      <div class="aplus">
+        <h3>A+ content</h3>
+        <div class="missing">Listing includes lifestyle video modules (e.g. immune-support education) and a VetSmart Brand Store. For Zumalka: avoid disease statistics in bullets; use structure/function language and mushroom education in A+ instead.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESCUE -->
+  <section class="comp" id="rescue">
+    <div class="wrap">
+      <div class="comp-head">
+        <div class="main-shot">
+          <img src="competitors/images/rescue-remedy/main.jpg" alt="Rescue Remedy Pet main listing image" />
+        </div>
+        <div class="comp-meta">
+          <h2>Bach — Rescue Remedy Pet</h2>
+          <p class="asin">ASIN <a href="https://www.amazon.com/dp/B0030NWZUC" target="_blank" rel="noopener">B0030NWZUC</a></p>
+          <div class="pills">
+            <span class="pill">Mass homeopathic</span>
+            <span class="pill">Stress / situational</span>
+            <span class="pill">Heritage brand</span>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>$14.99</b><span>Price</span></div>
+            <div class="stat"><b>4.2</b><span>Rating</span></div>
+            <div class="stat"><b>19.6K</b><span>Reviews</span></div>
+            <div class="stat"><b>3K+/mo</b><span>Bought</span></div>
+          </div>
+          <p style="color:var(--ink-soft);font-size:0.95rem;">Highest review moat in the set. Bright yellow pack = instant search thumb recognition. Situational use cases (travel, fireworks, vet) drive repeat purchase.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Listing bullets</h3>
+          <ul>
+            <li>Sedative-free daytime calming / emotional support</li>
+            <li>Use before/during stressful events (vet, storms, travel)</li>
+            <li>Liquid drops — mouth, food, or water</li>
+            <li>Plant-based, vegan, non-alcohol; UK FDA-registered facility</li>
+            <li>Disclaimer: traditional homeopathic practices</li>
+            <li>Brand modules: “From the brand,” “Our Why”; 6 videos</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Main-image pattern</h3>
+          <ul>
+            <li><strong>High-contrast yellow</strong> box + amber dropper bottle</li>
+            <li>Paw icon + “Natural stress relief for pets”</li>
+            <li>Use-case line on pack (travel / loud noises)</li>
+            <li>~60 doses / 10 mL called out for value perception</li>
+          </ul>
+        </div>
+      </div>
+      <div class="aplus">
+        <h3>A+ content</h3>
+        <div class="missing">Brand modules emphasize heritage (“From the brand,” “Our Why”) plus how-to-dose education. Pattern for Zumalka: heritage + dosing video + situational use grid.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOVEREIGN SILVER -->
+  <section class="comp" id="sovereign">
+    <div class="wrap">
+      <div class="comp-head">
+        <div class="main-shot">
+          <img src="competitors/images/sovereign-silver/main.jpg" alt="Sovereign Silver Pets main listing image" />
+        </div>
+        <div class="comp-meta">
+          <h2>Sovereign Silver — Pets Immune Support</h2>
+          <p class="asin">ASIN <a href="https://www.amazon.com/dp/B0714F7SH6" target="_blank" rel="noopener">B0714F7SH6</a></p>
+          <div class="pills">
+            <span class="pill">Silverpet analog</span>
+            <span class="pill">Full A+ captured</span>
+            <span class="pill">NASC / NSF GMP</span>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>~$16–24</b><span>Deal / list band</span></div>
+            <div class="stat"><b>4.5</b><span>Rating</span></div>
+            <div class="stat"><b>1K</b><span>Reviews</span></div>
+            <div class="stat"><b>400+/mo</b><span>Bought</span></div>
+          </div>
+          <p style="color:var(--ink-soft);font-size:0.95rem;">Best A+ example in this set — premium brand storytelling, science (0.8 nm particles), lifestyle emotion. Directly relevant to Zumalka Silverpet positioning.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Listing bullets</h3>
+          <ul>
+            <li>Colloidal silver / Bio-Active Silver Hydrosol for dogs &amp; cats</li>
+            <li>10 ppm; nano particles for absorption</li>
+            <li><strong>NSF &amp; NASC GMP-certified</strong> facility callout</li>
+            <li>99.999% pure silver; amber glass bottle</li>
+            <li>2 videos on listing</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Main-image pattern</h3>
+          <ul>
+            <li>Clean pack shot on white (dropper bottle)</li>
+            <li>Trust via certification language more than loud badges</li>
+            <li>A+ does the emotional / science heavy lifting below the fold</li>
+          </ul>
+        </div>
+      </div>
+      <div class="aplus">
+        <h3>A+ modules</h3>
+        <p class="aplus-lead">Six A+ banners from the live Amazon listing. Mix of lifestyle, challenger-brand voice, and science proof — a strong template for Zumalka Brand Registry A+.</p>
+        <div class="aplus-grid">
+          <figure>
+            <img src="competitors/images/sovereign-silver/aplus-01.jpg" alt="A+ module: Protect your pet naturally" />
+            <figcaption class="aplus-caption">Module 1 — Lifestyle hero: “Protect your pet, naturally” + human–dog bond</figcaption>
+          </figure>
+          <figure>
+            <img src="competitors/images/sovereign-silver/aplus-02.png" alt="A+ module: Nature knows best" />
+            <figcaption class="aplus-caption">Module 2 — Brand manifesto: “Nature knows best” / essentials-only immune support</figcaption>
+          </figure>
+          <figure>
+            <img src="competitors/images/sovereign-silver/aplus-03.png" alt="A+ module: Break free from big pharma" />
+            <figcaption class="aplus-caption">Module 3 — Challenger voice (human-brand crossover creative on shared A+ library)</figcaption>
+          </figure>
+          <figure>
+            <img src="competitors/images/sovereign-silver/aplus-04.png" alt="A+ module: Ultra-small particles" />
+            <figcaption class="aplus-caption">Module 4 — Science proof: 0.8 nm particles / absorption story + dropper detail</figcaption>
+          </figure>
+          <figure>
+            <img src="competitors/images/sovereign-silver/aplus-05.png" alt="A+ module 5" />
+            <figcaption class="aplus-caption">Module 5 — Additional brand / product education banner</figcaption>
+          </figure>
+          <figure>
+            <img src="competitors/images/sovereign-silver/aplus-06.png" alt="A+ module 6" />
+            <figcaption class="aplus-caption">Module 6 — Closing A+ panel</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PET WELLBEING -->
+  <section class="comp" id="petwellbeing">
+    <div class="wrap">
+      <div class="comp-head">
+        <div class="main-shot">
+          <img src="competitors/images/pet-wellbeing/main.jpg" alt="Pet Wellbeing Detox Gold main listing image" />
+        </div>
+        <div class="comp-meta">
+          <h2>Pet Wellbeing — Detox Gold</h2>
+          <p class="asin">ASIN <a href="https://www.amazon.com/dp/B01GLQMGY4" target="_blank" rel="noopener">B01GLQMGY4</a></p>
+          <div class="pills">
+            <span class="pill">Vaccine Detox analog</span>
+            <span class="pill">Vet-formulated herbal</span>
+            <span class="pill warn">Claim-sensitive niche</span>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>$40.95</b><span>List / ~$33 deal</span></div>
+            <div class="stat"><b>4.3</b><span>Rating</span></div>
+            <div class="stat"><b>421</b><span>Reviews</span></div>
+            <div class="stat"><b>—</b><span>Bought (not shown)</span></div>
+          </div>
+          <p style="color:var(--ink-soft);font-size:0.95rem;">Liquid herbal in amber glass — closest visual/format cousin to Zumalka tonics. Softer velocity than immune leaders; “detox” language is a compliance minefield for marketplace copy.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Listing bullets</h3>
+          <ul>
+            <li>Quality-of-life framing (softer than disease claims)</li>
+            <li>Supports elimination channels (liver, GI, lymph, etc.)</li>
+            <li>Antioxidant + immune support language</li>
+            <li>Vet-formulated; FDA-registered GMP; money-back</li>
+            <li>Actives listed: nettle, blessed thistle, burdock, red clover…</li>
+            <li>Bacon flavor for palatability</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Main-image pattern</h3>
+          <ul>
+            <li>Front + side label + dropper droplet (3-angle education)</li>
+            <li>Sage/clinical palette; vet-formulated + herbal icons</li>
+            <li>Product Facts visible — transparency as trust</li>
+            <li>“1 million pets annually” social proof on pack</li>
+          </ul>
+        </div>
+      </div>
+      <div class="aplus">
+        <h3>A+ content</h3>
+        <div class="missing">Pet Wellbeing maintains an Amazon Brand Store with vet-formulated herbal positioning. For Zumalka Vaccine Detox: if ever marketplace-listed, rewrite to elimination/wellness support — never “vaccine detox” in title/bullets.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YUMAS -->
+  <section class="comp" id="yumas">
+    <div class="wrap">
+      <div class="comp-head">
+        <div class="main-shot">
+          <img src="competitors/images/yumas-turkey-tail/main.jpg" alt="Yuma's Turkey Tail chews main listing image" />
+        </div>
+        <div class="comp-meta">
+          <h2>Yuma's — Turkey Tail Mushroom Chews</h2>
+          <p class="asin">ASIN <a href="https://www.amazon.com/dp/B0FMWJS9XV" target="_blank" rel="noopener">B0FMWJS9XV</a></p>
+          <div class="pills">
+            <span class="pill">Volume / value play</span>
+            <span class="pill">Soft chews</span>
+            <span class="pill warn">“Lipoma / lumps” in title</span>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>$21.94</b><span>Deal (was $26.95)</span></div>
+            <div class="stat"><b>4.3</b><span>Rating</span></div>
+            <div class="stat"><b>2.7K</b><span>Reviews</span></div>
+            <div class="stat"><b>4K+/mo</b><span>Bought</span></div>
+          </div>
+          <p style="color:var(--ink-soft);font-size:0.95rem;">Highest velocity in the mushroom set. Amazon-native creative: red/black contrast, count badge, multi-benefit stack. Title includes “lipoma lumps and bumps” — conversion bait with policy risk.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Listing bullets</h3>
+          <ul>
+            <li>Turkey Tail + Reishi + Lion’s Mane + Shiitake</li>
+            <li>Immune, gut, skin, joints, cognitive, energy</li>
+            <li>Vet formulated, USA made</li>
+            <li>All breeds/ages/sizes</li>
+            <li>8 videos; Amazon’s Choice; heavy couponing</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Main-image pattern</h3>
+          <ul>
+            <li><strong>Info-dense pack shot</strong> optimized for mobile thumb</li>
+            <li>170-count red circle; Made in USA flag</li>
+            <li>Open tub + chew pile (form proof)</li>
+            <li>Benefit banners: brain/heart, skin/coat, gut/joint</li>
+          </ul>
+        </div>
+      </div>
+      <div class="aplus">
+        <h3>A+ content</h3>
+        <div class="missing">Listing leans on “From the brand” education and high-velocity Amazon creative. Zumalka should <strong>not</strong> copy disease/lump title tactics — compete on premium liquid + consult, with clean immune language.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="takeaways">
+    <div class="wrap">
+      <h2>What this means for Zumalka</h2>
+      <p>Patterns from real Amazon assets — not hypotheticals.</p>
+      <ol>
+        <li><strong>Price ladder is mandatory.</strong> HomeoPet/Rescue own ~$15–$20; mushroom volume owns ~$22; premium immune works at ~$55–$65 (Critical Immune). $85-only will struggle without a trial SKU.</li>
+        <li><strong>Main images win on clarity + badges.</strong> White BG, form proof (dropper/chew/powder), 1–2 benefit lines readable at 160px.</li>
+        <li><strong>A+ is where premium brands differentiate.</strong> Sovereign Silver’s lifestyle + science modules are the benchmark — Zumalka’s consult/education story belongs here, not in disease-claim bullets.</li>
+        <li><strong>Do not copy claim aggression.</strong> Cancer stats, lipoma titles, “vaccine detox” convert short-term and get suppressed long-term.</li>
+        <li><strong>Format choice:</strong> Liquid dropper (HomeoPet/Rescue/Pet Wellbeing/Silver) matches Zumalka DNA better than soft chews — lean into spray-into-bowl as the visual hook competitors lack.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>Sources: Amazon product pages · Helium 10 · July 2026</div>
+      <div><a href="index.html">← Back to proposal</a></div>
+    </div>
+  </footer>
+</body>
+</html>

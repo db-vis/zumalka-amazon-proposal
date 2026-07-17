@@ -1,0 +1,1208 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zumalka × Scale Wave — Amazon & Walmart Expansion</title>
+  <meta name="description" content="Market analysis and channel expansion proposal for Zumalka on Amazon and Walmart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #14201a;
+      --ink-soft: #2a3b32;
+      --moss: #1f5c45;
+      --moss-deep: #0f3d2d;
+      --leaf: #3d8f6a;
+      --mist: #e8f0eb;
+      --fog: #f4f7f5;
+      --sand: #d9cfc0;
+      --amber: #c47a2c;
+      --line: rgba(20, 32, 26, 0.12);
+      --white: #ffffff;
+      --radius: 4px;
+      --max: 1120px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Figtree", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--fog);
+      line-height: 1.55;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--moss); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--moss-deep); }
+
+    .wrap {
+      width: min(100% - 2.5rem, var(--max));
+      margin-inline: auto;
+    }
+
+    /* —— Nav —— */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(244, 247, 245, 0.88);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+    }
+    .nav-brand {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-brand span { color: var(--moss); font-weight: 500; }
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      list-style: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--moss); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.55rem 1rem;
+      background: var(--moss-deep);
+      color: var(--white) !important;
+      text-decoration: none !important;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+    .nav-cta:hover { background: var(--moss); transform: translateY(-1px); }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+    }
+
+    /* —— Hero —— */
+    .hero {
+      position: relative;
+      min-height: min(92vh, 820px);
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        linear-gradient(115deg, rgba(15, 61, 45, 0.92) 0%, rgba(20, 32, 26, 0.55) 48%, rgba(20, 32, 26, 0.35) 100%),
+        url("https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=2000&q=80") center / cover no-repeat;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 80% 20%, rgba(61, 143, 106, 0.25), transparent 60%),
+        linear-gradient(to top, rgba(15, 61, 45, 0.55), transparent 40%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 0 4rem;
+      max-width: 720px;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 1.1rem;
+      opacity: 0;
+      animation: rise 0.8s var(--ease) 0.1s forwards;
+    }
+    .hero h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: rise 0.9s var(--ease) 0.2s forwards;
+    }
+    .hero-lead {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      max-width: 34rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: rise 0.9s var(--ease) 0.35s forwards;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      opacity: 0;
+      animation: rise 0.9s var(--ease) 0.5s forwards;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.35rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: var(--radius);
+      text-decoration: none !important;
+      border: 1px solid transparent;
+      transition: transform 0.25s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--white);
+      color: var(--moss-deep) !important;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--white) !important;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+    .btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* —— Meta strip —— */
+    .meta {
+      background: var(--moss-deep);
+      color: rgba(255,255,255,0.85);
+      font-size: 0.88rem;
+    }
+    .meta-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      padding: 1.15rem 0;
+    }
+    .meta strong {
+      display: block;
+      color: var(--white);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      opacity: 0.7;
+    }
+    @media (max-width: 720px) {
+      .meta-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* —— Sections —— */
+    section { padding: 4.5rem 0; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--leaf);
+      margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.85rem, 3.5vw, 2.6rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.85rem;
+      color: var(--ink);
+    }
+    .section-lead {
+      max-width: 40rem;
+      color: var(--ink-soft);
+      margin-bottom: 2.25rem;
+      font-size: 1.05rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* —— Verdict —— */
+    .verdict {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+    @media (max-width: 800px) {
+      .verdict-grid { grid-template-columns: 1fr; }
+    }
+    .channel {
+      padding: 1.75rem 1.6rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--fog);
+      transition: border-color 0.3s var(--ease);
+    }
+    .channel:hover { border-color: var(--leaf); }
+    .channel.primary {
+      background: var(--moss-deep);
+      color: var(--white);
+      border-color: var(--moss-deep);
+    }
+    .channel.primary .score,
+    .channel.primary p { color: rgba(255,255,255,0.88); }
+    .channel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .channel h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.55rem;
+      border-radius: var(--radius);
+      background: rgba(61, 143, 106, 0.15);
+      color: var(--moss);
+      white-space: nowrap;
+    }
+    .channel.primary .badge {
+      background: rgba(255,255,255,0.15);
+      color: var(--sand);
+    }
+    .score {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--moss);
+      line-height: 1;
+      margin: 0.5rem 0 0.85rem;
+    }
+    .channel.primary .score { color: var(--sand); }
+    .channel p { font-size: 0.98rem; color: var(--ink-soft); }
+
+    .thesis {
+      margin-top: 1.75rem;
+      padding: 1.35rem 1.5rem;
+      border-left: 3px solid var(--amber);
+      background: var(--mist);
+      font-size: 1.02rem;
+      color: var(--ink-soft);
+    }
+    .thesis strong { color: var(--ink); }
+
+    /* —— Stats —— */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 900px) {
+      .stats-row { grid-template-columns: 1fr 1fr; }
+    }
+    .stat {
+      padding: 1.4rem 1.2rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .stat-value {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.7rem, 3vw, 2.15rem);
+      font-weight: 700;
+      color: var(--moss-deep);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+    .stat-label {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+
+    /* —— Tables —— */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      background: var(--mist);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr { transition: background 0.2s; }
+    tbody tr:hover { background: rgba(232, 240, 235, 0.55); }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 800px) {
+      .split { grid-template-columns: 1fr; }
+    }
+
+    /* —— Compare bars —— */
+    .compare {
+      background: var(--mist);
+    }
+    .bar-list { display: grid; gap: 1rem; }
+    .bar-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .bar-track {
+      height: 10px;
+      background: rgba(20, 32, 26, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 99px;
+      background: var(--moss);
+      transition: width 1.1s var(--ease);
+    }
+    .bar-fill.walmart { background: var(--amber); }
+    .bar-fill.in { /* set via JS width */ }
+
+    /* —— Risks —— */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 800px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+    }
+    .list li {
+      padding-left: 1.35rem;
+      position: relative;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+    }
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--leaf);
+    }
+    .list.caution li::before { background: var(--amber); }
+    .list strong { color: var(--ink); }
+
+    /* —— Timeline —— */
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 0;
+      margin-top: 1rem;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--sand);
+    }
+    .phase {
+      position: relative;
+      padding: 0 0 2rem 3rem;
+    }
+    .phase:last-child { padding-bottom: 0; }
+    .phase-dot {
+      position: absolute;
+      left: 4px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--moss);
+      border: 3px solid var(--fog);
+      box-shadow: 0 0 0 1px var(--moss);
+    }
+    .phase-meta {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--leaf);
+      margin-bottom: 0.25rem;
+    }
+    .phase h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+    .phase ul {
+      margin-left: 1.1rem;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+    .phase li { margin-bottom: 0.3rem; }
+
+    /* —— Investment —— */
+    .invest {
+      background: var(--moss-deep);
+      color: var(--white);
+    }
+    .invest .section-label { color: var(--sand); }
+    .invest h2 { color: var(--white); }
+    .invest .section-lead { color: rgba(255,255,255,0.78); }
+    .invest .table-wrap {
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(255,255,255,0.12);
+    }
+    .invest th {
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.7);
+    }
+    .invest td, .invest th { border-bottom-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.9); }
+    .invest tbody tr:hover { background: rgba(255,255,255,0.05); }
+    .invest-callout {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 700px) {
+      .invest-callout { grid-template-columns: 1fr; }
+    }
+    .invest-box {
+      padding: 1.35rem;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius);
+    }
+    .invest-box strong {
+      display: block;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.65rem;
+      margin-bottom: 0.35rem;
+      color: var(--sand);
+    }
+    .invest-box span { font-size: 0.92rem; color: rgba(255,255,255,0.75); }
+
+    /* —— Next steps —— */
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin: 1.5rem 0 2rem;
+    }
+    @media (max-width: 700px) {
+      .slots { grid-template-columns: 1fr; }
+    }
+    .slot {
+      padding: 1.15rem 1.2rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      cursor: default;
+      transition: border-color 0.25s, transform 0.25s var(--ease);
+    }
+    .slot:hover {
+      border-color: var(--moss);
+      transform: translateY(-2px);
+    }
+    .slot strong {
+      display: block;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.15rem;
+      margin-bottom: 0.35rem;
+    }
+    .slot span { font-size: 0.9rem; color: var(--ink-soft); }
+
+    .asks ol {
+      margin-left: 1.25rem;
+      color: var(--ink-soft);
+      display: grid;
+      gap: 0.55rem;
+    }
+    .asks li strong { color: var(--ink); }
+
+    /* —— Footer —— */
+    footer {
+      padding: 2.5rem 0 3rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+    footer a { color: var(--ink-soft); }
+
+    .sources {
+      padding-bottom: 3rem;
+    }
+    .sources ul {
+      columns: 2;
+      gap: 2rem;
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+    @media (max-width: 700px) {
+      .sources ul { columns: 1; }
+    }
+    .sources li { margin-bottom: 0.55rem; break-inside: avoid; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="nav-brand" href="#top">Zumalka <span>× Scale Wave</span></a>
+      <ul class="nav-links">
+        <li><a href="#verdict">Verdict</a></li>
+        <li><a href="#market">Market</a></li>
+        <li><a href="#strategy">Strategy</a></li>
+        <li><a href="#investment">Investment</a></li>
+        <li><a href="competitors.html">Competitors</a></li>
+      </ul>
+      <a class="nav-cta" href="https://calendly.com/scalewave/call" target="_blank" rel="noopener">Book a call</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="hero-kicker">Channel expansion proposal · July 11, 2026</p>
+        <h1>Zumalka</h1>
+        <p class="hero-lead">A clear path onto Amazon and Walmart — without diluting the consult-led brand that already serves 46,000+ pet parents.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#verdict">See the verdict</a>
+          <a class="btn btn-ghost" href="https://calendly.com/scalewave/call" target="_blank" rel="noopener">Schedule discovery</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="meta">
+      <div class="wrap meta-inner">
+        <div><strong>Prepared for</strong> Zumalka</div>
+        <div><strong>Prepared by</strong> Scale Wave</div>
+        <div><strong>Date</strong> July 11, 2026</div>
+        <div><strong>Status</strong> Draft for discovery call</div>
+      </div>
+    </div>
+
+    <section class="verdict" id="verdict">
+      <div class="wrap">
+        <p class="section-label reveal">Executive summary</p>
+        <h2 class="reveal">Amazon first. Walmart after proof.</h2>
+        <p class="section-lead reveal">Zumalka is DTC-only today — Quebec-based, Express-only US shipping, zero official marketplace presence. Marketplaces unlock discovery and fulfillment; success hinges on claim compliance and price architecture.</p>
+
+        <div class="verdict-grid reveal">
+          <article class="channel primary">
+            <div class="channel-top">
+              <h3>Amazon US</h3>
+              <span class="badge">Phase 1</span>
+            </div>
+            <div class="score">8 / 10</div>
+            <p>High viability with a compliance redesign. Launch a safe SKU subset (mushroom immune, oral care, joint/skin) under structure/function language. Defer tumor/cancer framing and vaccine detox.</p>
+          </article>
+          <article class="channel">
+            <div class="channel-top">
+              <h3>Walmart</h3>
+              <span class="badge">Phase 2</span>
+            </div>
+            <div class="score">5.5 / 10</div>
+            <p>Viable after Amazon proof. Category exists (~100–400 results by query) but is thinner, more price-sensitive, and less suited to premium homeopathic education.</p>
+          </article>
+        </div>
+
+        <p class="thesis reveal"><strong>Strategic thesis:</strong> Unlock US discovery and Prime/fulfillment convenience Zumalka currently lacks. Win with claim-safe listings, pricing vs HomeoPet (~$19) and mushroom immune (~$22–$65), and protect DTC consults — don’t dump the full catalog.</p>
+      </div>
+    </section>
+
+    <section id="brand">
+      <div class="wrap">
+        <p class="section-label reveal">Brand snapshot</p>
+        <h2 class="reveal">Built for trust. Ready for reach.</h2>
+        <p class="section-lead reveal">Expand with a marketplace assortment — compliant, mid-ticket, high-velocity SKUs. Keep custom remedies and advanced kits on DTC.</p>
+
+        <div class="stats-row reveal">
+          <div class="stat">
+            <div class="stat-value">46k+</div>
+            <div class="stat-label">Pet lovers served</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">~136</div>
+            <div class="stat-label">SKUs on DTC catalog</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">$85</div>
+            <div class="stat-label">Piptopet flagship ASP</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">0</div>
+            <div class="stat-label">Amazon / Walmart listings</div>
+          </div>
+        </div>
+
+        <div class="table-wrap reveal" style="margin-top: 1.75rem;">
+          <table>
+            <thead>
+              <tr><th>Attribute</th><th>Detail</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Positioning</td><td>Natural + homeopathic liquid remedies; spray into water bowl</td></tr>
+              <tr><td>Proof points</td><td>Holistic vets/homeopaths; 60-day guarantee; FDA-registered NA manufacturing (per site)</td></tr>
+              <tr><td>Flagship economics</td><td>Piptopet $84.99 · Silverpet ~$40 · Tonicpet ~$38 · kits $110–$349</td></tr>
+              <tr><td>Moat today</td><td>Free consults, custom remedies, education — hard to replicate on a PDP</td></tr>
+              <tr><td>Channel policy</td><td>Explicitly exclusive to own site to protect brand integrity</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="compare" id="market">
+      <div class="wrap">
+        <p class="section-label reveal">Market analysis</p>
+        <h2 class="reveal">Demand is real. Competition is priced lower.</h2>
+        <p class="section-lead reveal">US pet supplements ~$2.9B in 2025. Herbal/natural on Amazon grew ~26–29% YoY while the broader category moderated to 2–3% growth.</p>
+
+        <div class="stats-row reveal" style="margin-bottom: 2.5rem;">
+          <div class="stat">
+            <div class="stat-value">$2.9B</div>
+            <div class="stat-label">US pet supplements (2025)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">18M</div>
+            <div class="stat-label">Dog supplement units on Amazon US</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">+26–29%</div>
+            <div class="stat-label">Herbal/natural Amazon growth</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">17.5K</div>
+            <div class="stat-label">SV: turkey tail mushroom for dogs</div>
+          </div>
+        </div>
+
+        <div class="split reveal">
+          <div>
+            <h3 style="font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin-bottom:1rem;">Amazon opportunity signals</h3>
+            <div class="bar-list" data-bars>
+              <div class="bar-item">
+                <label><span>Immune support density</span><span>8/10</span></label>
+                <div class="bar-track"><div class="bar-fill" data-w="80"></div></div>
+              </div>
+              <div class="bar-item">
+                <label><span>Homeopathic precedent</span><span>9/10</span></label>
+                <div class="bar-track"><div class="bar-fill" data-w="90"></div></div>
+              </div>
+              <div class="bar-item">
+                <label><span>Mushroom immune velocity</span><span>8/10</span></label>
+                <div class="bar-track"><div class="bar-fill" data-w="80"></div></div>
+              </div>
+              <div class="bar-item">
+                <label><span>Premium ASP tolerance</span><span>7/10</span></label>
+                <div class="bar-track"><div class="bar-fill" data-w="70"></div></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin-bottom:1rem;">Walmart opportunity signals</h3>
+            <div class="bar-list" data-bars>
+              <div class="bar-item">
+                <label><span>Demand density</span><span>5/10</span></label>
+                <div class="bar-track"><div class="bar-fill walmart" data-w="50"></div></div>
+              </div>
+              <div class="bar-item">
+                <label><span>Homeopathic precedent</span><span>5/10</span></label>
+                <div class="bar-track"><div class="bar-fill walmart" data-w="50"></div></div>
+              </div>
+              <div class="bar-item">
+                <label><span>Premium ASP tolerance</span><span>4/10</span></label>
+                <div class="bar-track"><div class="bar-fill walmart" data-w="40"></div></div>
+              </div>
+              <div class="bar-item">
+                <label><span>Ad / growth tooling</span><span>5/10</span></label>
+                <div class="bar-track"><div class="bar-fill walmart" data-w="50"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="reveal" style="font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin:2.5rem 0 1rem;">Amazon keyword search volume · Helium 10 Cerebro</h3>
+        <p class="reveal" style="color:var(--ink-soft);font-size:0.95rem;margin:-0.25rem 0 1rem;max-width:40rem;">US marketplace · Jul 10, 2026 · reverse-ASIN on 6 comps. Monthly search volume (SV) is Helium 10’s estimate.</p>
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr><th>Keyword</th><th>Monthly SV</th><th>Competitors</th><th>PPC bid</th><th>Zumalka fit</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>turkey tail mushroom for dogs</td>
+                <td><strong>17,533</strong></td>
+                <td>425</td>
+                <td>~$3.36</td>
+                <td>Piptopet — primary</td>
+              </tr>
+              <tr>
+                <td>mushroom supplement</td>
+                <td><strong>17,000</strong></td>
+                <td>7,000</td>
+                <td>~$2.90</td>
+                <td>Broad / crowded</td>
+              </tr>
+              <tr>
+                <td>rescue remedy</td>
+                <td><strong>16,973</strong></td>
+                <td>216</td>
+                <td>~$1.81</td>
+                <td>Liquid homeopathic demand</td>
+              </tr>
+              <tr>
+                <td>rescue remedy for dogs</td>
+                <td><strong>5,186</strong></td>
+                <td>724</td>
+                <td>~$2.62</td>
+                <td>Stress liquid analog</td>
+              </tr>
+              <tr>
+                <td>turkey tail for dogs</td>
+                <td><strong>2,702</strong></td>
+                <td>473</td>
+                <td>~$3.61</td>
+                <td>Piptopet</td>
+              </tr>
+              <tr>
+                <td>dog immune support</td>
+                <td><strong>1,462</strong></td>
+                <td>7,000</td>
+                <td>~$4.60</td>
+                <td>Core immune — expensive</td>
+              </tr>
+              <tr>
+                <td>colloidal silver for dogs</td>
+                <td><strong>1,061</strong></td>
+                <td>240</td>
+                <td>~$2.40</td>
+                <td>Silverpet</td>
+              </tr>
+              <tr>
+                <td>homeopathic eye drops</td>
+                <td>809</td>
+                <td>226</td>
+                <td>~$1.61</td>
+                <td>Eyes / ears line</td>
+              </tr>
+              <tr>
+                <td>immune support for dogs</td>
+                <td>533</td>
+                <td>409</td>
+                <td>~$4.58</td>
+                <td>Core immune</td>
+              </tr>
+              <tr>
+                <td>homeopathic remedies</td>
+                <td>475</td>
+                <td>10,000</td>
+                <td>~$1.74</td>
+                <td>Category term</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="reveal" style="font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin:2.5rem 0 1rem;">Amazon niche snapshots · catalog · Jul 10, 2026</h3>
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr><th>Query</th><th>Results</th><th>Median price</th><th>Signal</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>dog immune support supplement natural</td>
+                <td>~6,700</td>
+                <td>~$29.50</td>
+                <td>Mass chews dominate (Zesty Paws 10K–20K+/mo)</td>
+              </tr>
+              <tr>
+                <td>homeopathic remedies for dogs</td>
+                <td>~190</td>
+                <td>~$22</td>
+                <td>HomeoPet + Bach Rescue; proven liquid demand</td>
+              </tr>
+              <tr>
+                <td>dog mushroom supplement immune</td>
+                <td>~870</td>
+                <td>~$30</td>
+                <td>Strong velocity; premium formulas ~$65 @ 2K+/mo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="reveal" style="font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin:2rem 0 1rem;">Direct competitors</h3>
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr><th>Competitor</th><th>Price</th><th>Reviews / velocity</th><th>Relevance</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>HomeoPet</strong></td>
+                <td>~$19–$20</td>
+                <td>5K–15K+ · 500–3K+/mo</td>
+                <td>Closest format; undercuts Zumalka DTC ~2×</td>
+              </tr>
+              <tr>
+                <td><strong>Bach Rescue Remedy Pet</strong></td>
+                <td>~$15</td>
+                <td>~19.6K · 3K+/mo</td>
+                <td>Liquid dropper habit; anxiety niche</td>
+              </tr>
+              <tr>
+                <td><strong>Mushroom immune</strong></td>
+                <td>~$22–$65</td>
+                <td>1.8K–3.4K · 1K–6K+/mo</td>
+                <td>Closest to Piptopet; Amazon ASP often &lt; $85</td>
+              </tr>
+              <tr>
+                <td><strong>Colloidal silver pets</strong></td>
+                <td>~$20+</td>
+                <td>1K–5K+/mo on tops</td>
+                <td>Adjacent to Silverpet</td>
+              </tr>
+              <tr>
+                <td><strong>Pet Wellbeing Detox Gold</strong></td>
+                <td>~$41</td>
+                <td>~400 reviews</td>
+                <td>Adjacent to Vaccine Detox — high claim risk</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="risks">
+      <div class="wrap">
+        <p class="section-label reveal">Viability &amp; risks</p>
+        <h2 class="reveal">Expand for logistics and discovery. Guard the claims.</h2>
+        <div class="two-col" style="margin-top: 1.5rem;">
+          <div class="reveal">
+            <h3 style="font-family:Fraunces,Georgia,serif;font-size:1.25rem;margin-bottom:1rem;">Why expand</h3>
+            <ul class="list">
+              <li><strong>US logistics friction</strong> — Express-only shipping from Canada; FBA/WFS removes the barrier.</li>
+              <li><strong>Discovery</strong> — Amazon owns intent for immune / homeopathic / mushroom searches.</li>
+              <li><strong>Category tailwinds</strong> — Natural/herbal still outgrowing the broader category.</li>
+              <li><strong>Competitive proof</strong> — HomeoPet shows liquid homeopathics scale at volume.</li>
+            </ul>
+          </div>
+          <div class="reveal">
+            <h3 style="font-family:Fraunces,Georgia,serif;font-size:1.25rem;margin-bottom:1rem;">Why be careful</h3>
+            <ul class="list caution">
+              <li><strong>Disease-claim exposure</strong> — Tumor/cancer and vaccine-detox framing conflict with Amazon/FDA rules.</li>
+              <li><strong>Price gap</strong> — HomeoPet ~$19 vs Zumalka $38–$85 without a ladder.</li>
+              <li><strong>Exclusivity narrative</strong> — “Only on our site” messaging must be updated carefully.</li>
+              <li><strong>Canada → US ops</strong> — Seller of record, labeling, cGMP docs, inventory placement.</li>
+              <li><strong>Consult moat</strong> — Custom remedies stay DTC; marketplaces reward self-serve SKUs.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="strategy" style="background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+      <div class="wrap">
+        <p class="section-label reveal">Recommended strategy</p>
+        <h2 class="reveal">Four phases. Compliance first.</h2>
+        <p class="section-lead reveal">Marketplace Assortment v1: 8–12 claim-safe SKUs. Hold tumor/cancer kits, vaccine detox, and custom consult bundles off-channel.</p>
+
+        <div class="timeline reveal">
+          <div class="phase">
+            <div class="phase-dot"></div>
+            <p class="phase-meta">Phase 0 · Weeks 1–3</p>
+            <h3>Compliance &amp; assortment gate</h3>
+            <ul>
+              <li>Legal review of labels + marketplace copy (structure/function only)</li>
+              <li>Select mushroom immune, oral care, skin/joint/digestive liquids</li>
+              <li>Decide Seller of Record and Brand Registry readiness</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <div class="phase-dot"></div>
+            <p class="phase-meta">Phase 1 · Months 1–4</p>
+            <h3>Amazon US launch</h3>
+            <ul>
+              <li>Brand Registry, A+, Store, FBA inbound, compliant creative</li>
+              <li>Price ladder: trial ~$25–$40 · premium ~$55–$75 · S&amp;S</li>
+              <li>PPC on immune, mushroom, homeopathic, oral care + brand defense</li>
+              <li>Review velocity plan; MAP + DTC exclusives protected</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <div class="phase-dot"></div>
+            <p class="phase-meta">Phase 2 · Months 4–9</p>
+            <h3>Optimize &amp; Walmart</h3>
+            <ul>
+              <li>Expand Amazon winners by TACOS/margin</li>
+              <li>Walmart Marketplace + WFS for top 5–8 SKUs only</li>
+              <li>Light Walmart ads; avoid full catalog</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <div class="phase-dot"></div>
+            <p class="phase-meta">Phase 3 · Months 9–18</p>
+            <h3>Scale</h3>
+            <ul>
+              <li>Optional Amazon DSP / Brands conquest</li>
+              <li>NASC membership if not already</li>
+              <li>Revisit advanced SKUs after claim rewrite</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="invest" id="investment">
+      <div class="wrap">
+        <p class="section-label reveal">Scope, timeline &amp; investment</p>
+        <h2 class="reveal">Clear ownership. Indicative ranges.</h2>
+        <p class="section-lead reveal">Scale Wave handles marketplace strategy, listing creative, and PPC. Zumalka owns product, inventory, labeling, and legal/compliance.</p>
+
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr><th>Phase</th><th>Duration</th><th>Deliverables</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Discovery &amp; assortment map</td><td>2–3 weeks</td><td>SKU shortlist, channel P&amp;L, launch plan</td></tr>
+              <tr><td>Amazon build</td><td>4–6 weeks</td><td>Listings, A+, creative, PPC structure</td></tr>
+              <tr><td>Soft launch</td><td>2 weeks</td><td>Go-live, indexing, baseline ads</td></tr>
+              <tr><td>Ramp</td><td>Months 2–4</td><td>Bid/budget optimization, creative tests</td></tr>
+              <tr><td>Walmart Phase 2</td><td>Months 4–6</td><td>Second marketplace + PPC (from $1,500/mo)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="invest-callout reveal">
+          <div class="invest-box">
+            <strong>~$31.5K–$52.5K</strong>
+            <span>Launch + first 90 days (8–12 SKUs)</span>
+          </div>
+          <div class="invest-box">
+            <strong>$1,500</strong>
+            <span>Creative per listing · PPC from $1,500/mo</span>
+          </div>
+        </div>
+
+        <h3 class="reveal" style="font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin:2.25rem 0 1rem;color:#fff;">Approximate cost to start on Amazon</h3>
+        <p class="reveal" style="color:rgba(255,255,255,0.75);font-size:0.95rem;margin:-0.25rem 0 1rem;max-width:40rem;">Based on an 8–12 SKU launch (recommended). Excludes inventory, Amazon selling fees, and legal/compliance.</p>
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr><th>Phase</th><th>Low</th><th>High</th><th>What’s included</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>To go live (one-time)</td>
+                <td>~$12,000</td>
+                <td>~$18,000</td>
+                <td>Listing creative × 8–12 SKUs @ $1,500 each</td>
+              </tr>
+              <tr>
+                <td>First 90 days (ongoing)</td>
+                <td>~$19,500</td>
+                <td>~$34,500</td>
+                <td>PPC $1,500/mo × 3 + ad spend $5–10K/mo × 3</td>
+              </tr>
+              <tr>
+                <td><strong>Total to launch + first 90 days</strong></td>
+                <td><strong>~$31,500</strong></td>
+                <td><strong>~$52,500</strong></td>
+                <td>Creative + PPC management + Amazon ad media</td>
+              </tr>
+              <tr>
+                <td>After that (monthly)</td>
+                <td>~$6,500</td>
+                <td>~$11,500</td>
+                <td>PPC from $1,500 + ads $5–10K</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="reveal" style="font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin:2.25rem 0 1rem;color:#fff;">Investment ranges (USD)</h3>
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr><th>Line item</th><th>Amount</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Scale Wave — listing creative</td><td>$1,500 / listing</td><td>Images, A+, listing build</td></tr>
+              <tr><td>Scale Wave — monthly PPC</td><td>From $1,500 / marketplace</td><td>Amazon first; +$1,500 when Walmart goes live</td></tr>
+              <tr><td>Ad spend (paid to Amazon/Walmart)</td><td>$5,000–$10,000 / mo</td><td>Media budget; competitive category</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="reveal" style="margin-top:1.5rem;padding:1.25rem 1.35rem;border:1px solid rgba(255,255,255,0.15);border-radius:var(--radius);max-width:42rem;">
+          <h3 style="font-family:Fraunces,Georgia,serif;font-size:1.15rem;margin-bottom:0.65rem;color:#fff;">Not included in this pricing</h3>
+          <p style="font-size:0.92rem;color:rgba(255,255,255,0.75);margin-bottom:0.75rem;">Available on request as an add-on:</p>
+          <ul style="margin-left:1.1rem;font-size:0.92rem;color:rgba(255,255,255,0.85);display:grid;gap:0.35rem;">
+            <li>Creating a Seller Central account</li>
+            <li>Applying for Brand Registry</li>
+            <li>Daily operational account management (beyond PPC) — inventory health, listing ops, logistics follow-ups, catalog maintenance</li>
+            <li>Managing account suspensions or Seller Central cases</li>
+          </ul>
+          <p style="font-size:0.88rem;color:rgba(255,255,255,0.65);margin-top:0.85rem;">Also outside Scale Wave scope: inventory capital, legal, and regulatory/compliance review.</p>
+        </div>
+        <p class="reveal" style="margin-top:1.25rem;font-size:0.95rem;color:rgba(255,255,255,0.75);max-width:40rem;">Leaner start (4–6 hero SKUs): roughly ~$18K–$35K for launch + first 90 days. Larger catalog scales creative at $1,500 per listing.</p>
+      </div>
+    </section>
+
+    <section id="next">
+      <div class="wrap">
+        <p class="section-label reveal">Next steps</p>
+        <h2 class="reveal">Ask of Zumalka</h2>
+        <p class="section-lead reveal">Bring these to the discovery call so we can move straight into assortment and launch planning.</p>
+
+        <div class="asks reveal">
+          <ol>
+            <li>Confirm willingness to sell on Amazon (and update the site’s “exclusive to our website” messaging).</li>
+            <li>Share COGS, current US order mix, and top 20 SKUs by revenue.</li>
+            <li>Confirm manufacturing docs (cGMP / testing) for Amazon supplement requirements.</li>
+            <li>Identify decision-maker for claims language and MAP.</li>
+            <li>Target Amazon launch window and inventory lead times.</li>
+          </ol>
+        </div>
+
+        <div class="hero-actions reveal" style="margin-top: 2rem;">
+          <a class="btn btn-primary" style="background:var(--moss-deep);color:#fff!important;" href="https://calendly.com/scalewave/call" target="_blank" rel="noopener">Book a call</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources" id="sources">
+      <div class="wrap">
+        <p class="section-label reveal">Appendix</p>
+        <h2 class="reveal">Sources</h2>
+        <ul class="reveal" style="margin-top: 1.25rem;">
+          <li><a href="https://www.zumalka.com/" target="_blank" rel="noopener">Zumalka homepage</a></li>
+          <li><a href="https://www.zumalka.com/pages/where-can-i-buy-zumalka-products" target="_blank" rel="noopener">Where to buy Zumalka</a></li>
+          <li><a href="https://www.zumalka.com/pages/product-information" target="_blank" rel="noopener">Product information / exclusivity</a></li>
+          <li><a href="https://www.zumalka.com/pages/about-us" target="_blank" rel="noopener">About Zumalka</a></li>
+          <li><a href="https://www.petfoodindustry.com/nutrition/pet-food-additives-supplements/news/15819954/report-pet-supplement-sales-near-3b-as-growth-moderates" target="_blank" rel="noopener">US pet supplements ~$2.9B</a></li>
+          <li><a href="https://globalpetindustry.com/article/world-of-wellness-in-search-of-online-pet-supplements/" target="_blank" rel="noopener">Amazon herbal/natural growth</a></li>
+          <li>Amazon &amp; Walmart catalog review (July 2026)</li>
+          <li>Helium 10 Cerebro keyword research (July 2026)</li>
+          <li>Amazon supplement / claim policy references (Seller Central; industry guides)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© 2026 Scale Wave · Confidential draft for Zumalka</div>
+      <div><a href="#top">Back to top</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          if (e.target.hasAttribute("data-bars") || e.target.querySelector?.("[data-bars]")) {
+            const root = e.target.hasAttribute("data-bars") ? e.target : e.target;
+            root.querySelectorAll?.(".bar-fill").forEach((bar) => {
+              bar.style.width = bar.dataset.w + "%";
+            });
+          }
+          e.target.querySelectorAll?.(".bar-fill").forEach((bar) => {
+            bar.style.width = bar.dataset.w + "%";
+          });
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    document.querySelectorAll("[data-bars]").forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
